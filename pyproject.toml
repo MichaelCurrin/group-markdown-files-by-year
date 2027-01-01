@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "group-markdown-files-by-year"
-version = "0.0.0"
+version = "0.1.0"
 description = "Organize year-prefixed Markdown files into year folders."
 authors = ["Michael Currin <18750745+MichaelCurrin@users.noreply.github.com>"]
 readme = "README.md"
