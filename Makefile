@@ -3,7 +3,7 @@ SHELL = /bin/bash
 
 default: install
 
-all: install test
+all: install test build
 
 h help:
 	@grep '^[a-z]' Makefile
@@ -11,5 +11,11 @@ h help:
 install:
 	poetry install --no-root
 
+install-g:
+	pipx install .
+
 test:
 	poetry run pytest
+
+build:
+	poetry build
