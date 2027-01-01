@@ -7,101 +7,39 @@
 [![Python version](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2FMichaelCurrin%2Fgroup-markdown-files-by-year%2Fmain%2Fpyproject.toml&query=%24.tool.poetry.dependencies.python&label=Python&logo=python&logoColor=white&color=3776AB)](https://github.com/MichaelCurrin/group-markdown-files-by-year/blob/main/pyproject.toml)
 [![Poetry](https://img.shields.io/badge/Poetry-managed-60A5FA?logo=poetry&logoColor=white)](https://python-poetry.org/)
 
+- [Overview](#overview)
+- [Examples](#examples)
+  - [Organize one project folder](#organize-one-project-folder)
+  - [Include the current year](#include-the-current-year)
+  - [Organize multiple folders](#organize-multiple-folders)
+- [Install](#install)
+  - [Install from GitHub](#install-from-github)
+  - [Install a local clone](#install-a-local-clone)
+- [Usage](#usage)
+- [Development](#development)
+
+
 ## Overview
 
 Use `mdbyyear` to organize Markdown files in folders such as Obsidian vaults.
-For each folder you pass:
+Install it with `pipx` first (see [Install](#install)), then run:
 
-1. Find year prefixes in the Markdown filenames.
+```sh
+mdbyyear my_data
+mdbyyear my_data my_data2
+```
+
+For each folder you pass, the command will:
+
+1. Find Markdown files whose filenames start with a supported year prefix.
 1. Create a folder for each year that needs one.
 1. Move each file into its matching year folder.
-1. Repeat for each projet folder given.
+1. Repeat for each project folder given.
 1. Report conflicts and leave those files in place.
 
 The CLI is written in Python and is intended to run on Windows, macOS, and
 Linux. The project uses Poetry for packaging and development.
 
-## Install
-
-Install [pipx](https://pipx.pypa.io/) first. Choose either option below;
-both install the command globally, so you can run it from any directory.
-
-### Install from GitHub
-
-```sh
-pipx install git+https://github.com/MichaelCurrin/group-markdown-files-by-year.git
-```
-
-### Install a local clone
-
-```sh
-git clone https://github.com/MichaelCurrin/group-markdown-files-by-year.git
-cd group-markdown-files-by-year
-pipx install .
-```
-
-After installing, run the command from anywhere as below.
-
-## Usage
-
-Show command usage and available options:
-
-```sh
-mdbyyear --help
-```
-
-To organize Markdown files directly inside one data folder, pass that folder as
-the target:
-
-```sh
-mdbyyear path/to/data
-```
-
-To organize multiple data folders, pass each folder as a target. Each is
-processed independently:
-
-```sh
-mdbyyear path/to/project-a path/to/project-b
-```
-
-To include files from the current year, add `--include-current-year` or its
-short form `-i`:
-
-```sh
-mdbyyear path/to/data -i
-```
-
-## Behavior
-
-### Files and folders
-
-- One or more data folders can be passed as targets. Each is processed
-  independently. Only **direct** files in each folder are checked; nested
-  folders are not searched.
-
-### Matching and organization
-
-- Only files with a `.md` extension are considered. The extension check is
-  case-insensitive, and other file types are left untouched.
-- A filename must start with a four-digit year followed by a hyphen or a
-  space, or have `.md` immediately after the year (for example,
-  `2025-01-02 note.md`, `2025 note.md`, or `2025.md`). The year determines
-  the destination subfolder, and the original filename is preserved.
-- Year subfolders are created only when a file is moved into them.
-
-### Edge cases
-
-- Markdown files **without** a matching year prefix are left untouched.
-- Files with a prefix from the **current year** are **skipped** unless
-  `--include-current-year` is passed.
-- A destination file is never overwritten. If it **already exists**, the
-  conflict is reported and the source remains in place.
-
-### Errors
-
-- The target must be an existing directory. If it is not, or a filesystem
-  operation fails, the command reports the error and exits with a nonzero
-  status.
 
 ## Examples
 
@@ -211,38 +149,62 @@ projects/
         └── 2023-12-02.md
 ```
 
-### Handle destination conflicts
 
-If the destination already contains a file with the same name, the existing
-file is not overwritten and the source stays in place. For example, start with:
+## Install
 
-```text
-project/
-├── 2024/
-│   └── 2024-06-15.md
-└── 2024-06-15.md
-```
+Install [pipx](https://pipx.pypa.io/) first. Choose either option below;
+both install the command globally, so you can run it from any directory.
 
-Run the command:
+### Install from GitHub
 
 ```sh
-mdbyyear project
+pipx install git+https://github.com/MichaelCurrin/group-markdown-files-by-year.git
 ```
 
-The command reports the conflict, and the folder remains unchanged:
+### Install a local clone
 
-```text
-project/
-├── 2024/
-│   └── 2024-06-15.md
-└── 2024-06-15.md
+```sh
+git clone https://github.com/MichaelCurrin/group-markdown-files-by-year.git
+cd group-markdown-files-by-year
+pipx install .
+```
+
+After installing, run the command from anywhere as below.
+
+## Usage
+
+Show command usage and available options:
+
+```sh
+mdbyyear --help
+```
+
+To organize Markdown files directly inside one data folder, pass that folder as
+the target:
+
+```sh
+mdbyyear path/to/data
+```
+
+To organize multiple data folders, pass each folder as a target. Each is
+processed independently:
+
+```sh
+mdbyyear path/to/project-a path/to/project-b
+```
+
+To include files from the current year, add `--include-current-year` or its
+short form `-i`:
+
+```sh
+mdbyyear path/to/data -i
 ```
 
 ## Development
 
-Use the Makefile targets to install dependencies and run the tests:
+See [Development](docs/development.md) for behavior details and development
+commands.
 
-```sh
-make install
-make test
-```
+## License
+
+Licensed under [MIT](/LICENSE) by [MichaelCurrin](https://github.com/MichaelCurrin/).
