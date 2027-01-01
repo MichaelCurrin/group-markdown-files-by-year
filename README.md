@@ -17,6 +17,7 @@
   - [Install a local clone](#install-a-local-clone)
 - [Usage](#usage)
 - [Development](#development)
+- [License](#license)
 
 
 ## Overview
@@ -46,7 +47,7 @@ Linux. The project uses Poetry for packaging and development.
 The examples below show how the tool changes a collection of files.
 
 > [!NOTE]
-> For this example, the current year is `2026`, so files from `2026` are
+> Assume `2026` is the current year in this example, so files from `2026` are
 > excluded by default.
 
 Start with a `project/` containing these Markdown files:
